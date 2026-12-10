@@ -1,0 +1,143 @@
+/* public/css/style.css - Sayfanin tasarimi */
+
+/* Renkleri tek yerde tanimliyoruz, boylece degistirmek kolay olur */
+:root {
+  --ana: #2563eb;        /* mavi */
+  --ana-koyu: #1d4ed8;
+  --kirmizi: #dc2626;
+  --yesil: #16a34a;
+  --gri: #6b7280;
+  --arka: #f3f4f6;
+  --kart: #ffffff;
+  --cizgi: #e5e7eb;
+  --yazi: #111827;
+}
+
+/* Tum elemanlarda kutu boyutu hesabini kolaylastirir */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--arka);
+  color: var(--yazi);
+}
+
+/* Ust baslik alani */
+header {
+  background: var(--ana);
+  color: white;
+  text-align: center;
+  padding: 24px 16px;
+}
+header h1 { margin: 0 0 6px; font-size: 1.8rem; }
+header p  { margin: 0; opacity: 0.9; }
+
+main {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Beyaz kutular (form ve liste) */
+.kart {
+  background: var(--kart);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.kart h2 { margin-top: 0; font-size: 1.25rem; }
+
+/* Form alanlarini izgara (grid) seklinde diziyoruz */
+.form-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 0.9rem;
+  gap: 6px;
+}
+input, select {
+  padding: 10px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+input:focus, select:focus {
+  outline: 2px solid var(--ana);
+  border-color: transparent;
+}
+
+/* Butonlar */
+.butonlar { margin-top: 16px; display: flex; gap: 10px; }
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: white;
+}
+.btn-ana { background: var(--ana); }
+.btn-ana:hover { background: var(--ana-koyu); }
+.btn-gri { background: var(--gri); }
+.btn-kucuk { padding: 6px 10px; font-size: 0.85rem; }
+.btn-duzenle { background: #f59e0b; }
+.btn-sil { background: var(--kirmizi); }
+.btn:hover { opacity: 0.9; }
+
+/* Liste ust kismi: baslik solda, arama kutusu sagda */
+.liste-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.liste-ust h2 { margin: 0; }
+#aramaKutusu { width: 100%; max-width: 320px; }
+
+/* Ogrenci sayisini gosteren kucuk yuvarlak */
+.rozet {
+  background: var(--ana);
+  color: white;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+/* Tablo: dar ekranlarda yana kaydirilabilir */
+.tablo-kutu { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--cizgi);
+  white-space: nowrap;
+}
+th { background: #f9fafb; font-size: 0.85rem; color: var(--gri); text-transform: uppercase; }
+tbody tr:hover { background: #f9fafb; }
+td .btn { margin-right: 6px; }
+
+/* Basari ve hata mesaj kutusu */
+.mesaj {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.mesaj.basari { background: #dcfce7; color: var(--yesil); }
+.mesaj.hata   { background: #fee2e2; color: var(--kirmizi); }
+
+.bos { text-align: center; color: var(--gri); }
+
+/* Bir elemani gizlemek icin kullandigimiz yardimci sinif */
+.gizli { display: none; }

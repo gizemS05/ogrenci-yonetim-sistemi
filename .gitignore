@@ -1,0 +1,10 @@
+# Paketler (npm install ile yeniden kurulabilir, GitHub'a yuklenmez)
+node_modules/
+
+# Gizli bilgiler (MongoDB sifresi vb.) - ASLA GitHub'a yuklenmez!
+.env
+
+# Log ve sistem dosyalari
+npm-debug.log*
+.DS_Store
+Thumbs.db

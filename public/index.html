@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Turkce karakterlerin dogru gorunmesi icin -->
+  <meta charset="UTF-8">
+  <!-- Telefonda da duzgun gorunmesi icin -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenci Yönetim Sistemi</title>
+  <!-- Tasarim dosyasi -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🎓 Öğrenci Yönetim Sistemi</h1>
+    <p>Öğrenci ekle, listele, ara, güncelle ve sil</p>
+  </header>
+
+  <main>
+    <!-- ================= FORM: Ekleme ve guncelleme ================= -->
+    <section class="kart">
+      <h2 id="formBaslik">Yeni Öğrenci Ekle</h2>
+
+      <form id="ogrenciForm">
+        <!-- Guncelleme yaparken hangi ogrenci oldugunu burada saklariz (gorunmez) -->
+        <input type="hidden" id="ogrenciId">
+
+        <div class="form-izgara">
+          <label>Öğrenci No
+            <input type="text" id="ogrenciNo" required placeholder="2026001">
+          </label>
+          <label>Ad
+            <input type="text" id="ad" required placeholder="Ali">
+          </label>
+          <label>Soyad
+            <input type="text" id="soyad" required placeholder="Yılmaz">
+          </label>
+          <label>E-posta
+            <input type="email" id="eposta" required placeholder="ali@ornek.com">
+          </label>
+          <label>Bölüm
+            <input type="text" id="bolum" required placeholder="Bilgisayar Mühendisliği">
+          </label>
+          <label>Sınıf
+            <select id="sinif" required>
+              <option value="">Seçiniz</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="butonlar">
+          <button type="submit" id="kaydetBtn" class="btn btn-ana">Kaydet</button>
+          <button type="button" id="iptalBtn" class="btn btn-gri gizli">İptal</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Basari / hata mesajlari burada gorunur -->
+    <div id="mesaj" class="mesaj gizli"></div>
+
+    <!-- ================= LISTE ve ARAMA ================= -->
+    <section class="kart">
+      <div class="liste-ust">
+        <h2>Öğrenci Listesi <span id="sayi" class="rozet">0</span></h2>
+        <input type="search" id="aramaKutusu" placeholder="🔍 Ad, soyad veya numara ile ara...">
+      </div>
+
+      <div class="tablo-kutu">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Ad Soyad</th>
+              <th>E-posta</th>
+              <th>Bölüm</th>
+              <th>Sınıf</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <!-- Satirlar app.js tarafindan buraya eklenir -->
+          <tbody id="ogrenciTablosu"></tbody>
+        </table>
+      </div>
+      <p id="bosMesaj" class="bos gizli">Kayıtlı öğrenci bulunamadı.</p>
+    </section>
+  </main>
+
+  <!-- Sayfanin davranisini yoneten JavaScript dosyasi (en sonda yuklenir) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
