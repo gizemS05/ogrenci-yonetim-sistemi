@@ -3,6 +3,17 @@
 Node.js, Express ve MongoDB ile geliştirilmiş basit bir öğrenci yönetim uygulaması.
 Öğrenci **ekleme, listeleme, arama, güncelleme ve silme** (CRUD) işlemleri yapılabilir.
 
+## 🌐 Canlı Demo
+
+**👉 https://ogrenci-yonetim-sistemi.onrender.com**
+
+> Ücretsiz sunucu kullanıldığı için uygulama bir süre kullanılmazsa uykuya geçer; ilk açılış 30-50 saniye sürebilir.
+
+| Parça | Servis |
+|---|---|
+| Sunucu | Render.com (Free) |
+| Veritabanı | MongoDB Atlas (M0 Free) |
+
 ## 🛠️ Kullanılan Teknolojiler
 
 | Katman | Teknoloji |
