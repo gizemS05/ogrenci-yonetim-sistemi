@@ -1,0 +1,13 @@
+# Render.com yayin ayarlari (ucretsiz plan)
+# Render bu dosyayi okuyup uygulamayi otomatik kurar ve calistirir.
+services:
+  - type: web
+    name: ogrenci-yonetim-sistemi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # Gizli bilgi: degeri Render panelinde elle girilir, GitHub'a yazilmaz
+      - key: MONGODB_URI
+        sync: false
