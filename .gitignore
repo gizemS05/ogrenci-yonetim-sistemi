@@ -3,6 +3,7 @@ node_modules/
 
 # Gizli bilgiler (MongoDB sifresi vb.) - ASLA GitHub'a yuklenmez!
 .env
+sifre-gir.ps1
 
 # Log ve sistem dosyalari
 npm-debug.log*
